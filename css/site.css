@@ -1,0 +1,124 @@
+/* ANDREW KIM DESIGN
+   VOICE: quiet, exact, a lot of air (Hara Kenya, Naoto Fukasawa).
+   IDEA: a horizon. Each section rises over the last like a planet's edge in soft grey light.
+   COLOUR: pure white, pure black, two greys. TYPE: Zen Kaku Gothic New, four sizes.
+   LAYOUT: stacked logotype top-left, narrow meta column beside a reading column. */
+:root{color-scheme:light;--w:#fff;--k:#000;--g1:#8a8a8a;--g1k:#8f8f8f;--ph:#f1f1f1;--phk:#1d1d1d;--pad:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--k);font:400 16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+p{margin:0 0 1.1em;max-width:34em}
+.small{font-size:13px;line-height:1.6;color:var(--g1)}
+.k{background:var(--k);color:var(--w)}
+.k .small{color:var(--g1k)}
+
+/* Header: stacked logotype + text nav, inverts over black and white */
+.top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;padding:28px var(--pad);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.top a{pointer-events:auto;text-decoration:none}
+.logo{display:block;font-weight:700;font-size:22px;line-height:1.02;letter-spacing:.06em}
+.top nav{display:flex;gap:28px;font-size:13px;padding-top:2px}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline}
+
+/* Horizon transition */
+.tr{position:relative;height:220vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.tr.wk .stage{background:var(--w)}
+.tr.kw .stage{background:var(--k)}
+.orb{position:absolute;left:50%;top:0;width:300vmax;height:300vmax;border-radius:50%;transform:translate(-50%,110vh);will-change:transform,filter;pointer-events:none}
+.tr.wk .orb{background:var(--k);box-shadow:0 0 120px 70px #9a9a9a,0 0 260px 160px #e4e4e4}
+.tr.kw .orb{background:var(--w);box-shadow:0 0 120px 70px #6a6a6a,0 0 260px 160px #262626}
+.out{position:absolute;inset:0;padding:0 var(--pad);opacity:calc(1 - var(--p,0)*2.6)}
+.next{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,10vh,96px);opacity:calc((var(--p,0) - .62)*3);transform:translateY(calc((1 - var(--p,0))*24px))}
+.tr.wk .next{color:var(--w)}
+.tr.kw .next{color:var(--k)}
+.next h2{margin:0;font-weight:300;font-size:clamp(64px,15vw,200px);line-height:.9;letter-spacing:-.03em}
+.next p{margin:18px 0 0;opacity:.7}
+.next a{display:inline-block;margin-top:22px;font-size:13px}
+
+/* Hero copy */
+.hero{position:absolute;left:var(--pad);right:var(--pad);top:38vh;max-width:560px}
+.say{font-size:clamp(22px,2.6vw,30px);line-height:1.5;font-weight:300;margin:0 0 28px;max-width:22em}
+
+/* Project body */
+.proj{padding:clamp(160px,24vh,220px) var(--pad) clamp(96px,16vh,180px)}
+.proj h1{margin:0 0 12px;font-weight:300;font-size:clamp(64px,15vw,200px);line-height:.9;letter-spacing:-.03em}
+.proj .say{margin-bottom:clamp(56px,9vh,96px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+.meta{display:grid;gap:18px;margin:0;font-size:13px;line-height:1.6}
+.meta dt{color:var(--g1)}
+.k .meta dt{color:var(--g1k)}
+.meta dd{margin:2px 0 0}
+.body h2{font-size:16px;font-weight:500;margin:2.4em 0 .6em}
+.body h2:first-child{margin-top:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(56px,9vh,96px)}
+.figs figure{margin:0}
+.figs .wide{grid-column:1/-1}
+.figs img,.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--ph)}
+.figs .wide img,.wide .ph{aspect-ratio:16/8}
+.k .ph,.k .figs img{background:var(--phk)}
+.ph{display:grid;place-items:center}
+.ph span{font-size:13px;color:var(--g1);padding:12px;text-align:center}
+figcaption{font-size:13px;color:var(--g1);margin-top:10px}
+.k figcaption{color:var(--g1k)}
+
+/* Slide deck shown as a stack */
+.deck{display:grid;gap:clamp(16px,2.4vw,32px);margin-top:clamp(64px,10vh,120px)}
+.deck img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--phk)}
+
+/* About + footer */
+.about{padding:clamp(72px,12vh,140px) var(--pad) 40px;min-height:100vh;display:flex;flex-direction:column}
+.contact{display:grid;gap:10px;margin:clamp(48px,8vh,80px) 0 0;padding:0;list-style:none}
+.contact a{font-size:clamp(22px,2.6vw,30px);font-weight:300;text-decoration:none}
+.contact a:hover{text-decoration:underline}
+.foot{margin-top:auto;padding-top:96px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs{grid-template-columns:minmax(0,1fr)}
+  .logo{font-size:17px}
+  .top nav{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .tr{height:auto}.stage{position:relative;height:auto}
+  .orb,.out{display:none}
+  .tr.wk .stage{background:var(--k)}.tr.kw .stage{background:var(--w)}
+  .next{position:relative;opacity:1;transform:none;padding:24vh 0 8vh;left:0;right:0;bottom:0}
+  #home .stage{background:var(--w)}#home .out{display:block;position:relative;min-height:70vh}
+  #home .next{color:var(--k)}
+}
+
+/* Page change: the same horizon as the Work page rises in the next page's colour, then the next page simply continues */
+.sweep{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.sweep .orb{transform:translate(-50%,110vh);filter:blur(56px)}
+.sweep.on-w .orb{box-shadow:0 0 120px 70px #9a9a9a,0 0 260px 160px #e4e4e4}
+.sweep.on-k .orb{box-shadow:0 0 120px 70px #6a6a6a,0 0 260px 160px #262626}
+html.arrive main,html.arrive .top{animation:arrive .45s ease-out both}
+@keyframes arrive{from{opacity:0}}
+
+/* Home */
+.home{position:relative;min-height:100vh;overflow:hidden;padding:0 var(--pad)}
+.home .hero{top:34vh}
+.home .glow{position:absolute;left:50%;top:0;width:300vmax;height:300vmax;border-radius:50%;background:var(--k);box-shadow:0 0 120px 70px #9a9a9a,0 0 260px 160px #e4e4e4;transform:translate(-50%,97vh);filter:blur(40px);pointer-events:none}
+.news{position:absolute;left:var(--pad);bottom:clamp(120px,22vh,200px);z-index:1}
+.news h2{font-size:13px;font-weight:400;margin:0 0 8px;opacity:.6}
+.news ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.9}
+.news a{text-decoration:none}.news a:hover{text-decoration:underline}
+
+/* Plain pages (About, Awards) */
+.page{padding:clamp(160px,24vh,220px) var(--pad) 40px;min-height:100vh;display:flex;flex-direction:column}
+.page h1{margin:0 0 clamp(48px,8vh,80px);font-weight:300;font-size:clamp(48px,9vw,120px);line-height:.95;letter-spacing:-.02em}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--g2,#d6d6d6)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(32px,6vw,96px);padding:22px 0;border-bottom:1px solid #d6d6d6}
+.k .rows,.k .rows li{border-color:#2a2a2a}
+.rows .when{font-size:13px;color:var(--g1)}
+.k .rows .when{color:var(--g1k)}
+.rows b{font-weight:500;display:block}
+.rows span{display:block;font-size:13px;color:var(--g1);margin-top:4px}
+.k .rows span{color:var(--g1k)}
+@media(max-width:760px){.rows li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.home .glow{filter:none}}
